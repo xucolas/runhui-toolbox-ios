@@ -215,6 +215,7 @@ class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKSc
 
     // MARK: - WKUIDelegate (权限与弹窗)
 
+    @available(iOS 15.0, *)
     func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
         // iOS 14.3+ 支持 getUserMedia；此处直接授权（实际仍会弹系统权限框）
         decisionHandler(.grant)

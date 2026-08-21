@@ -28,7 +28,7 @@ xcodebuild build \
   -target "$TARGET" \
   -configuration "$CONFIG" \
   -sdk iphoneos \
-  -derivedDataPath "$DERIVED" \
+  SYMROOT="$PWD/$DERIVED" \
   CODE_SIGN_IDENTITY="" \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGNING_ALLOWED=NO \
@@ -36,7 +36,7 @@ xcodebuild build \
   VALID_ARCHS="arm64" \
   ONLY_ACTIVE_ARCH=NO
 
-APP_PATH=$(find "$DERIVED/Build/Products/$CONFIG-iphoneos" -name "$TARGET.app" -type d | head -n1)
+APP_PATH=$(find "$DERIVED/$CONFIG-iphoneos" -name "$TARGET.app" -type d | head -n1)
 if [ -z "$APP_PATH" ]; then
   echo "错误：未找到编译产物 $TARGET.app" >&2
   exit 1
