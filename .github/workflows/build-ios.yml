@@ -1,0 +1,30 @@
+name: Build iOS Unsigned IPA
+
+# 在 GitHub 免费 macOS 机器上编译“未签名”IPA。
+# 不需要任何 Apple 付费开发者账号：关闭签名后产出 IPA，
+# 用 TrollStore（永久）或 AltStore（免费 Apple ID 自签）安装到 iPhone。
+#
+# 触发：手动（Actions 页 -> Run workflow）或 push 到 main/master。
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Build unsigned IPA
+        run: bash build_unsigned_ipa.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RunhuiToolboxIOS-unsigned-ipa
+          path: RunhuiToolboxIOS-unsigned.ipa
